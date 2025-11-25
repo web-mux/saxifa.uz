@@ -1,0 +1,42 @@
+/* App.jsx uchun global stil – Footer doim pastda */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0f0f1a; /* sening dark foning */
+}
+
+.main-content {
+  flex: 1; /* Bu joy o‘sadi, Footer pastga yopishadi */
+  padding-top: 20px; /* Navbar ostidan bo‘sh joy */
+}
+
+/* Agar kerak bo‘lsa – scroll qilganda ham chiroyli */
+* {
+  scroll-behavior: smooth;
+}
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1; /* Navbar va Footer orasida joyni to‘ldiradi */
+  padding-top: 80px; /* Agar navbar fixed bo‘lsa */
+}
+
+/* Agar navbar fixed bo‘lsa */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}

@@ -1,0 +1,597 @@
+/* src/components/Navbar.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; }
+
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(15, 12, 41, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+  z-index: 1000;
+  padding: 14px 0;
+  transition: all 0.4s ease;
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.nav-logo img {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+/* Qidiruv faqat katta ekranda */
+.search-desktop {
+  flex: 1;
+  max-width: 480px;
+  display: none;
+}
+.search-desktop input {
+  width: 100%;
+  padding: 12px 48px 12px 18px;
+  border: none;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  font-size: 15px;
+}
+.search-desktop input::placeholder { color: #ccc; }
+
+/* O‘ng taraf */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Til tanlash */
+.lang-selector {
+  position: relative;
+  background: rgba(255,255,255,0.1);
+  padding: 10px 16px;
+  border-radius: 12px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 130px;
+  text-align: center;
+}
+.lang-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0; right: 0;
+  background: rgba(30, 20, 70, 0.98);
+  border-radius: 12px;
+  margin-top: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.lang-dropdown div {
+  padding: 12px;
+  transition: 0.3s;
+}
+.lang-dropdown div:hover {
+  background: rgba(139, 92, 246, 0.3);
+}
+
+/* Profil */
+.user-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.1);
+  padding: 8px 14px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.user-profile:hover {
+  background: rgba(255,255,255,0.2);
+}
+.user-profile img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #8b5cf6;
+}
+.user-profile span {
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: rgba(30, 20, 70, 0.98);
+  border-radius: 16px;
+  min-width: 180px;
+  margin-top: 10px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+}
+.user-profile:hover .profile-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.profile-dropdown a,
+.profile-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  color: #e0d0ff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+.profile-dropdown a:hover,
+.profile-dropdown button:hover {
+  background: rgba(139, 92, 246, 0.3);
+}
+
+/* Kirish tugmasi */
+.login-btn {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(139, 92, 246, 0.4);
+}
+
+/* Mobile toggle */
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.mobile-toggle span {
+  width: 28px;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  background: rgba(15, 12, 41, 0.98);
+  backdrop-filter: blur(20px);
+  padding: 20px;
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+.mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+.mobile-menu a,
+.mobile-menu button {
+  display: block;
+  padding: 14px 0;
+  color: white;
+  font-size: 16px;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+}
+.mobile-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+}
+.mobile-user img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+.mobile-login {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+  padding: 14px;
+  border-radius: 16px;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .mobile-toggle { display: flex; }
+  .search-desktop { display: none; }
+  .lang-selector { display: none; }
+}
+
+@media (min-width: 769px) {
+  .search-desktop { display: block; }
+  .mobile-menu { display: none; }
+}
+/* src/components/Navbar.css */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(15, 12, 41, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+  z-index: 1000;
+  padding: 12px 0;
+}
+
+.nav-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* SIZ AYTGAN — space-between */
+  gap: 20px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.55rem;
+  flex-shrink: 0;
+}
+.nav-logo img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+/* Desktop qidiruv */
+.search-desktop {
+  flex: 1;
+  max-width: 500px;
+  margin: 0 30px;
+}
+.search-desktop input {
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+.search-desktop input::placeholder { color: #ccc; }
+
+/* O‘ng taraf */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+/* TIL TANLASH — juda chiroyli va normal */
+.lang-selector {
+  position: relative;
+  background: rgba(255,255,255,0.1);
+  padding: 10px 18px;
+  border-radius: 14px;
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.3s;
+  min-width: 130px;
+  text-align: center;
+}
+.lang-selector:hover {
+  background: rgba(255,255,255,0.2);
+}
+.lang-text {
+  margin-right: 8px;
+}
+.arrow {
+  width: 16px;
+  height: 16px;
+  stroke: #c4b5fd;
+  stroke-width: 3;
+  fill: none;
+  transition: transform 0.3s ease;
+}
+.arrow.open { transform: rotate(180deg); }
+
+.lang-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 12px;
+  background: rgba(30, 20, 70, 0.98);
+  border-radius: 16px;
+  min-width: 160px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+}
+.lang-item {
+  padding: 12px 16px;
+  transition: 0.3s;
+  text-align: center;
+}
+.lang-item:hover {
+  background: rgba(139, 92, 246, 0.3);
+}
+.lang-item.active {
+  background: #8b5cf6;
+  font-weight: 600;
+}
+.check { margin-left: 8px; font-size: 12px; }
+
+/* Profil va Kirish */
+.user-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.12);
+  padding: 8px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.user-profile:hover { background: rgba(255,255,255,0.2); }
+.user-profile img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #8b5cf6;
+}
+.user-profile span {
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.login-btn {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+  padding: 11px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+}
+
+/* Mobile toggle */
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.mobile-toggle span {
+  width: 28px;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+/* Mobile menu — "Kirish" yo‘q! */
+.mobile-menu {
+  position: fixed;
+  top: 68px;
+  left: 0;
+  right: 0;
+  background: rgba(15, 12, 41, 0.98);
+  backdrop-filter: blur(20px);
+  padding: 20px;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+.mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+.mobile-search input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  margin-bottom: 16px;
+}
+.mobile-menu a {
+  display: block;
+  padding: 14px 0;
+  color: #e0d0ff;
+  font-size: 16px;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+}
+.mobile-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  color: #c4b5fd;
+  font-weight: 600;
+}
+.mobile-user-info img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .mobile-toggle { display: flex; }
+  .search-desktop { display: none; }
+  .lang-selector { display: none; }
+}
+/* navbar.css ga qo‘shing */
+.mobile-logout-btn {
+  width: 100%;
+  padding: 14px;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.mobile-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+/* Profil dropdown — yangi dizayn */
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: rgba(30, 20, 70, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: 18px;
+  min-width: 200px;
+  margin-top: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+}
+
+.user-profile:hover .profile-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Oddiy havolalar */
+.dropdown-link {
+  display: block;
+  padding: 14px 20px;
+  color: #e0d0ff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.dropdown-link:hover {
+  background: rgba(139, 92, 246, 0.2);
+  color: white;
+  padding-left: 26px;
+}
+
+/* CHIQISH — qizil, chiroyli, diqqat tortadi */
+.dropdown-logout {
+  width: 100%;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border: none;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  text-align: left;
+}
+
+.dropdown-logout:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  padding-left: 28px;
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+  transform: translateY(-2px);
+}
+
+.dropdown-logout:active {
+  transform: translateY(0);
+}
+
+/* Mobil versiyada ham qizil chiqish */
+.mobile-logout-btn {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  color: white !important;
+  border-radius: 16px;
+  padding: 16px !important;
+  font-weight: 600;
+  margin-top: 16px;
+  transition: all 0.3s;
+}
+
+.mobile-logout-btn:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  transform: translateY(-2px);
+}

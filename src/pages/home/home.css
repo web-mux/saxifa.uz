@@ -1,0 +1,320 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.home-trend {
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ====================== HERO ====================== */
+.hero-trend {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0a0518 0%, #1a0b38 50%, #2d1566 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content-trend {
+  text-align: center;
+  z-index: 10;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.hero-title-trend {
+  font-family: 'Playfair Display', serif;
+  font-size: 5.8rem;
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 16px;
+  letter-spacing: -2px;
+}
+
+.highlight {
+  background: linear-gradient(120deg, #8b5cf6, #c4b5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle-trend {
+  font-size: 1.4rem;
+  color: #b8b8d1;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+.hero-actions-trend {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-trend {
+  padding: 18px 56px;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+  border: none;
+  border-radius: 60px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 20px 50px rgba(139, 92, 246, 0.4);
+  transition: all 0.5s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-trend:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 35px 80px rgba(139, 92, 246, 0.6);
+}
+
+/* ====================== 5 TA KITOB CAROUSEL ====================== */
+.trending-carousel {
+  padding: 160px 40px 140px;
+  background: #000;
+}
+
+.carousel-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: nowrap;
+  padding: 0 20px;
+  position: relative;
+}
+
+.carousel-item {
+  flex: 1;
+  max-width: 300px;
+  cursor: pointer;
+  transition: all 800ms cubic-bezier(0.6, 0.1, 0.2, 1);
+  position: relative;
+  border-radius: 36px;
+  overflow: hidden;
+  opacity: 0.6;
+  filter: blur(2px);
+  transform: scale(0.85);
+}
+
+.carousel-item.active {
+  flex: 2.5;
+  max-width: 400px;
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+  z-index: 10;
+  box-shadow: 0 60px 120px rgba(139, 92, 246, 0.5);
+}
+
+.book-cover-trend {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 36px;
+}
+
+.book-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+
+.carousel-item:hover .book-img {
+  transform: scale(1.12);
+}
+
+.book-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(139,92,246,0.3), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.carousel-item.active .book-glow {
+  opacity: 1;
+}
+
+.carousel-item.active .book-info-trend {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
+
+
+.carousel-item.active .read-now-trend {
+  opacity: 1;
+  bottom: 50px;
+  transition-delay: 0.7s;
+}
+
+.read-now-trend:hover {
+  transform: translateX(-50%) scale(1.1);
+}
+
+/* View All */
+.view-all-trend {
+  display: block;
+  text-align: center;
+  margin: 100px auto 0;
+  font-size: 1.5rem;
+  color: #c4b5fd;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 16px 50px;
+  border-radius: 60px;
+  border: 1.5px solid rgba(196,181,253,0.3);
+  transition: all 0.4s ease;
+}
+
+.view-all-trend:hover {
+  background: rgba(196,181,253,0.2);
+  color: white;
+  border-color: #c4b5fd;
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 992px) {
+  .carousel-wrapper { gap: 20px; }
+  .carousel-item.active { flex: 2; max-width: 340px; }
+}
+
+@media (max-width: 768px) {
+  .hero-title-trend { font-size: 4rem; }
+  .carousel-wrapper {
+    flex-direction: column;
+    gap: 32px;
+    padding: 0 20px;
+  }
+  .carousel-item {
+    flex: none !important;
+    max-width: 100% !important;
+    height: 500px !important;
+    opacity: 1 !important;
+    filter: blur(0) !important;
+    transform: scale(1) !important;
+  }
+  .carousel-item.active { height: 560px !important; }
+  .book-info-trend { opacity: 1; transform: translateY(0); padding: 30px; }
+}
+
+@media (max-width: 480px) {
+  .hero-title-trend { font-size: 2.4rem; }
+  .carousel-item { height: 460px !important; }
+  .carousel-item.active { height: 520px !important; }
+}
+
+@media (max-width: 768px) {
+  .book-info-trend {
+    bottom: 110px;
+    padding: 0 20px;
+  }
+
+  .read-now-trend {
+    bottom: 30px;
+    padding: 14px 40px;
+    font-size: 1.15rem;
+  }
+
+  .carousel-item.active .read-now-trend {
+    bottom: 40px;
+  }
+
+  .book-cover-trend::after {
+    height: 200px;
+  }
+}
+
+/* Oldingi .carousel-item va boshqa stillar o‘zgarmaydi... */
+
+/* YANGI – TO‘G‘RILANGAN QISM */
+.book-info-trend {
+  position: absolute;
+  bottom: 130px;           /* Tugma joyini hisobga oldik */
+  left: 0;
+  right: 0;
+  padding: 0 30px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+  text-align: center;
+  pointer-events: none;    /* matn ustiga bosilmaydi */
+  z-index: 2;
+}
+
+.carousel-item.active .book-info-trend {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
+
+.book-title-trend {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.book-author-trend {
+  font-size: 1.3rem;
+  color: #c4b5fd;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.rating-trend {
+  font-size: 1.4rem;
+  color: #fbbf24;
+}
+
+/* TUGMA – ENDI HAR DOIM PASTDA, MATN OSTIDA */
+.read-now-trend {
+  position: absolute;
+  bottom: 40px;            /* doim rasmning eng pastki qismida */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 48px;
+  background: white;
+  color: #6366f1;
+  border: none;
+  border-radius: 60px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  z-index: 3;
+  opacity: 0;
+  transition: all 0.7s ease;
+  pointer-events: auto;    /* tugma faqat o‘zi ishlasin */
+}
+
+.carousel-item.active .read-now-trend {
+  opacity: 1;
+  bottom: 50px;            /* biroz yuqoriga ko‘tariladi – chiroyli animatsiya */
+  transition-delay: 0.7s;
+}
+
+.read-now-trend:hover {
+  transform: translateX(-50%) scale(1.1);
+}
+
+/* Qo‘shimcha – gradient qopqoqni biroz baland qilib qo‘ydim */
+.book-cover-trend::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+  pointer-events: none;
+}

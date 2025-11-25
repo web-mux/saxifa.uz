@@ -1,0 +1,10 @@
+/* src/styles/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark mode uchun qo‘shimcha stillar (agar Tailwind bo‘lmasa) */
+.dark {
+  background-color: #111827;
+  color: #f3f4f6;
+}

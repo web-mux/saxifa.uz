@@ -1,0 +1,705 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0f0c29;
+  color: white;
+  min-height: 100vh;
+}
+
+/* ==================== AUTH PAGE ==================== */
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0518 0%, #1a0b38 50%, #2d1566 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+margin-top: 80px; /* navbar uchun joy */
+}
+
+/* ==================== AUTH CARD ==================== */
+.auth-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 32px;
+  width: 100%;
+  max-width: 440px;
+  padding: 50px 40px;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== HEADER ==================== */
+.auth-header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #c4b5fd, #8b5cf6, #ec9aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.auth-header p {
+  color: #b8b8d1;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+/* ==================== INPUTS ==================== */
+.auth-form input {
+  width: 100%;
+  padding: 18px 20px;
+  margin: 14px 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: 16px;
+  color: white;
+  font-size: 1.05rem;
+  transition: all 0.4s;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: #8b5cf6;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+  transform: scale(1.02);
+}
+
+.auth-form input::placeholder {
+  color: #9999bb;
+}
+
+/* ==================== BUTTON ==================== */
+.submit-btn {
+  width: 100%;
+  padding: 18px;
+  margin-top: 24 domen;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1, #a78bff);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s;
+  margin-top: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.7s;
+}
+
+.submit-btn:hover::before {
+  left: 100%;
+}
+
+.submit-btn:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px rgba(139, 92, 246, 0.5);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==================== ERROR & LINKS ==================== */
+.error-msg {
+  background: rgba(255, 68, 68, 0.2);
+  color: #ff6b6b;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 16px 0;
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  font-size: 0.95rem;
+}
+
+.auth-footer,
+.auth-links {
+  margin-top: 24px;
+  font-size: 1rem;
+}
+
+.auth-footer a,
+.auth-links a {
+  color: #c4b5fd;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.auth-footer a:hover,
+.auth-links a:hover {
+  color: #ec9aff;
+  text-decoration: underline;
+}
+
+/* ==================== TEST ACCOUNTS ==================== */
+.test-accounts {
+  margin-top: 34px;
+  padding: 20px;
+  background: rgba(139, 92, 246, 0.15);
+  border-radius: 18px;
+  border: 1px dashed rgba(139, 92, 246, 0.4);
+  font-size: 0.95rem;
+  color: #d4bbff;
+}
+
+.test-accounts strong {
+  color: #ec9aff;
+  font-weight: 700;
+}
+
+.test-accounts div {
+  margin: 8px 0;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 40px 25px;
+    border-radius: 24px;
+  }
+
+  .auth-header h1 {
+    font-size: 2.4rem;
+  }
+
+  .auth-header p {
+    font-size: 1rem;
+  }
+
+  .auth-form input,
+  .submit-btn {
+    padding: 16px;
+    font-size: 1rem;
+  }
+
+  .submit-btn {
+    font-size: 1.1rem;
+  }
+
+  .test-accounts {
+    font-size: 0.88rem;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 350px) {
+  .auth-card {
+    padding: 35px 20px;
+  }
+}
+/* Auth.css ga qo‘shing */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0;
+  font-size: 0.95rem;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c4b5fd;
+  cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+  accent-color: #8b5cf6;
+}
+
+.forgot-link {
+  color: #8b5cf6;
+  text-decoration: none;
+}
+
+.field-error {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  display: block;
+}
+
+.input-wrapper {
+  margin-bottom: 8px;
+}
+
+.captcha-container {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.captcha-box {
+  background: rgba(255,255,255,0.1);
+  padding: 16px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-family: monospace;
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  color: #c4b5fd;
+}
+
+.captcha-input {
+  width: 100%;
+  padding: 14px;
+  text-align: center;
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+}
+
+.captcha-btn {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #8b5cf6;
+  border: none;
+  border-radius: 12px;
+  color: white;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #ffffff50;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+/* Auth.css ga qo‘shing */
+.skeleton {
+  background: linear-gradient(90deg, #2a1a4d 25%, #3a2266 50%, #2a1a4d 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 16px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.input-skeleton {
+  height: 56px;
+  margin: 14px 0;
+}
+
+
+/* ==================== CAPTCHA STYLES ==================== */
+.captcha-container {
+  margin: 28px 0;
+  text-align: center;
+  padding: 20px;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1.5px dashed rgba(139, 92, 246, 0.35);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+
+.captcha-container:hover {
+  border-color: rgba(139, 92, 246, 0.6);
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.2);
+}
+
+/* CAPTCHA matni (distorted + neon) */
+.captcha-box {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 16px 32px;
+  background: rgba(30, 20, 70, 0.8);
+  border-radius: 16px;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  box-shadow: 
+    0 8px 25px rgba(0,0,0,0.3),
+    inset 0 0 20px rgba(139, 92, 246, 0.15);
+  overflow: hidden;
+}
+
+.captcha-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(139,92,246,0.08), transparent);
+  animation: noise 3s steps(10) infinite;
+}
+
+.captcha-text {
+  font-family: 'Courier New', monospace;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #e0d0ff;
+  text-shadow: 
+    0 0 10px #8b5cf6,
+    2px 2px 0 #6366f1,
+    -2px -2px 0 #a78bff;
+  user-select: none;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+
+/* CAPTCHA input */
+.captcha-input {
+  width: 100%;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(139, 92, 246, 0.4);
+  border-radius: 16px;
+  color: white;
+  font-size: 1.1rem;
+  text-align: center;
+  letter-spacing: 4px;
+  font-family: 'Courier New', monospace;
+  outline: none;
+  transition: all 0.4s;
+}
+
+.captcha-input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.25);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.captcha-input::placeholder {
+  color: #9999cc;
+  letter-spacing: normal;
+}
+
+/* Tasdiqlash tugmasi */
+.captcha-btn {
+  margin-top: 16px;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.4s;
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+  min-width: 140px;
+}
+
+.captcha-btn:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(139, 92, 246, 0.5);
+}
+
+.captcha-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Muvaffaqiyatli tasdiqlanganda */
+.captcha-container.success {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.captcha-container.success .captcha-box {
+  border-color: #10b981;
+}
+
+.captcha-container.success .captcha-text {
+  color: #86efac;
+  text-shadow: 0 0 15px #10b981;
+}
+
+/* Animatsiya */
+@keyframes noise {
+  0%, 100% { transform: translateX(-10%); }
+  50% { transform: translateX(10%); }
+}
+
+/* Auth.css dan faqat bu qismini o‘zgartiring */
+.captcha-box {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 18px 36px; /* o‘rtada joy bo‘shatish uchun */
+  background: rgba(30, 20, 70, 0.8);
+  border-radius: 16px;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3), inset 0 0 20px rgba(139, 92, 246, 0.15);
+  overflow: hidden;
+}
+
+/* Auth.css ga qo‘shing */
+.dot-loader {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dot-loader span {
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  display: inline-block;
+  animation: dotPulse 1.4s infinite ease-in-out both;
+}
+
+.dot-loader span:nth-child(1) { animation-delay: -0.32s; }
+.dot-loader span:nth-child(2) { animation-delay: -0.16s; }
+.dot-loader span:nth-child(3) { animation-delay: 0s; }
+
+@keyframes dotPulse {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+/* Auth.css oxiriga qo‘shing */
+
+
+
+/* ====================== FORGOT PASSWORD – MAXSUS CHIROYLI STIL ====================== */
+
+.forgot-password-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.forgot-password-box {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 28px;
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.25),
+    0 10px 30px rgba(102, 126, 234, 0.2);
+  width: 100%;
+  max-width: 480px;
+  padding: 52px 44px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.forgot-password-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #a855f7);
+  border-radius: 28px 28px 0 0;
+}
+
+/* Orqaga tugmasi */
+.fp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e2e8f0;
+  font-weight: 500;
+  font-size: 0.98rem;
+  margin-bottom: 28px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.fp-back:hover {
+  color: white;
+  transform: translateX(-4px);
+}
+
+/* Sarlavha */
+.fp-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(135deg, #ffffff, #e0e7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+
+.fp-desc {
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+/* Input */
+.fp-input {
+  width: 100%;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  font-size: 1.1rem;
+  color: white;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+}
+
+.fp-input::placeholder {
+  color: #cbd5e1;
+}
+
+.fp-input:focus {
+  outline: none;
+  border-color: #a78bfa;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 5px rgba(167, 139, 250, 0.3);
+  transform: scale(1.02);
+}
+
+.fp-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tugma */
+.fp-btn {
+  width: 100%;
+  padding: 18px;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #8b5cf6, #a78bfa, #c4b5fd);
+  color: white;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+}
+
+.fp-btn:hover:not(:disabled) {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.5);
+}
+
+.fp-btn:active:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.fp-btn:disabled {
+  background: #64748b;
+  transform: none;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Loading spinner */
+.fp-spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid #ffffff40;
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  margin-right: 12px;
+}
+
+@keyframes spin {
+  to { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }   
+}
+
+/* Pastki link */
+.fp-login-text {
+  text-align: center;
+  margin-top: 32px;
+  color: #e2e8f0;
+  font-size: 1rem;
+}
+
+.fp-login-link {
+  color: #ddd6fe;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.fp-login-link:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* Mobil moslashuv */
+@media (max-width: 480px) {
+  .forgot-password-box {
+    padding: 40px 28px;
+    border-radius: 24px;
+  }
+  
+  .fp-title {
+    font-size: 2.2rem;
+  }
+  
+  .fp-desc {
+    font-size: 1rem;
+  }
+  
+  .fp-input, .fp-btn {
+    padding: 16px 20px;
+    font-size: 1.05rem;
+  }
+}

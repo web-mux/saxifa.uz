@@ -1,0 +1,182 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.modern-footer {
+  background: #0f0f1a;
+  color: #cbd5e1;
+  padding: 120px 80px 40px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  border-top: 1px solid #1e293b;
+}
+
+/* Asosiy grid – katta ekranlarda */
+.footer-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.8fr 2fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* Logo bo‘limi */
+.brand-col .logo-section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.brand-col img {
+  width: 104px;
+  height: 84px;
+  object-fit: contain;
+  cursor: pointer;
+  filter: brightness(0) saturate(100%) invert(80%) sepia(91%) saturate(5000%) hue-rotate(200deg) brightness(110%);
+}
+
+.brand-col h2 {
+  font-size: 38px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #818cf8, #c4b5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.brand-col p {
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: #94a3b8;
+  margin-bottom: 32px;
+}
+
+.socials a {
+  color: #94a3b8;
+  text-decoration: none;
+  margin-right: 26px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.socials a:hover {
+  color: #c4b5fd;
+}
+
+/* Havolalar */
+.links-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 60px;
+}
+
+.links-group h4 {
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.links-group a {
+  display: block;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 2.4;
+  transition: all 0.3s ease;
+}
+
+.links-group a:hover {
+  color: #c4b5fd;
+  transform: translateX(6px);
+}
+
+/* Newsletter */
+.newsletter-col h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.newsletter-col p {
+  color: #94a3b8;
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+
+.subscribe-form {
+  display: flex;
+  gap: 12px;
+}
+
+.subscribe-form input {
+  flex: 1;
+  padding: 16px 20px;
+  background: #1e1b4b;
+  border: 1.5px solid #374151;
+  border-radius: 16px;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.subscribe-form input:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.15);
+}
+
+.subscribe-form button {
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.4s ease;
+}
+
+.subscribe-form button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+}
+
+/* Pastki qator */
+.footer-bottom-line {
+  max-width: 1400px;
+  margin: 80px auto 0;
+  padding: 32px 0;
+  border-top: 1px solid #1e293b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #64748b;
+  font-size: 14.5px;
+}
+
+.heart {
+  color: #ec4899;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE – HAR QANDAY GAJETDE ZO‘R!
+   ══════════════════════════════════════ */
+@media(max-width:1400px){.modern-footer{padding:120px 60px 40px}.footer-grid{gap:70px}}
+@media(max-width:1200px){.footer-grid{grid-template-columns:1.7fr 1.9fr 1.3fr;gap:60px}.links-col{gap:50px}}
+@media(max-width:1024px){.modern-footer{padding:100px 50px 40px}.footer-grid{grid-template-columns:1fr 1fr 1fr;gap:50px}.links-col{grid-template-columns:1fr 1fr;gap:40px}.brand-col h2{font-size:34px}}
+@media(max-width:768px){.modern-footer{padding:90px 40px 40px}.footer-grid{grid-template-columns:1fr 1fr;gap:60px}.links-col{grid-column:1/-1;grid-template-columns:1fr 1fr 1fr}.newsletter-col{grid-column:1/-1}.subscribe-form{flex-direction:column}.subscribe-form button{width:100%}}
+@media(max-width:576px){.modern-footer{padding:80px 30px 40px}.footer-grid{grid-template-columns:1fr;text-align:center;gap:50px}.logo-section{justify-content:center}.links-col{grid-template-columns:1fr 1fr;gap:40px}.socials a{margin:0 12px}.footer-bottom-line{flex-direction:column;gap:12px;text-align:center}}
+@media(max-width:480px){.modern-footer{padding:70px 20px 40px}.brand-col img{width:90px;height:72px}.brand-col h2{font-size:32px}.links-col{grid-template-columns:1fr;gap:36px}.newsletter-col h3{font-size:22px}.subscribe-form input,.subscribe-form button{padding:14px 18px;font-size:14.5px}}
